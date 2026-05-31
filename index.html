@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>מרכז השליטה · עסק של טוהר אקנין</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#1a1a1a;
+  --burgundy:#8C4460;
+  --burgundy-deep:#6e3149;
+  --burgundy-light:#C4879E;
+  --burgundy-soft:#f3e8ed;
+  --gold:#C9A24B;
+  --paper:#fbf7f8;
+  --ink:#2b2228;
+  --muted:#8a7b81;
+  --line:#ecdfe4;
+  --green:#5a8a6a;
+  --teal:#4a7d88;
+  --shadow:0 10px 40px -18px rgba(110,49,73,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Heebo',system-ui,Arial,sans-serif;
+  background:var(--paper);color:var(--ink);line-height:1.7;
+  -webkit-font-smoothing:antialiased;padding-bottom:60px;
+}
+h1,h2,h3,.display{font-family:'Frank Ruhl Libre','Heebo',serif}
+a{color:var(--burgundy);text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:40;background:rgba(251,247,248,.88);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;
+  gap:6px;padding:12px 20px;flex-wrap:wrap}
+.brandmark{font-family:'Frank Ruhl Libre',serif;font-weight:900;color:var(--burgundy);
+  font-size:18px;margin-inline-end:auto;display:flex;align-items:center;gap:9px}
+.brandmark .dot{width:11px;height:11px;border-radius:50%;
+  background:linear-gradient(135deg,var(--burgundy),var(--gold))}
+nav a.tab{font-size:14px;color:var(--ink);padding:7px 13px;border-radius:999px;
+  font-weight:500;transition:.18s;white-space:nowrap}
+nav a.tab:hover{background:var(--burgundy-soft);color:var(--burgundy-deep)}
+
+/* HERO */
+.hero{padding:46px 0 30px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;
+  background:radial-gradient(900px 360px at 85% -10%,var(--burgundy-soft),transparent 70%);z-index:-1}
+.eyebrow{color:var(--burgundy);font-weight:700;letter-spacing:.12em;
+  font-size:12px;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,5vw,46px);font-weight:900;line-height:1.15;margin:8px 0 6px;color:var(--primary)}
+.hero .sub{color:var(--muted);font-size:17px;max-width:620px}
+
+/* TODAY CARD */
+.today{margin-top:26px;background:#fff;border:1px solid var(--line);
+  border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.today-head{background:linear-gradient(135deg,var(--burgundy-deep),var(--burgundy));
+  color:#fff;padding:18px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.today-head .lbl{font-size:13px;opacity:.85;font-weight:500}
+.today-head .dt{font-family:'Frank Ruhl Libre',serif;font-size:22px;font-weight:700;margin-inline-end:auto}
+.today-body{padding:8px 24px 22px}
+.brief-pre{white-space:pre-wrap;font-size:15.5px;line-height:1.85;color:var(--ink);
+  font-family:'Heebo',sans-serif;padding:14px 0}
+.btn{display:inline-flex;align-items:center;gap:7px;background:var(--burgundy);
+  color:#fff;border:none;padding:10px 18px;border-radius:999px;font-family:'Heebo';
+  font-size:14px;font-weight:600;cursor:pointer;transition:.18s}
+.btn:hover{background:var(--burgundy-deep);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--burgundy);border:1.5px solid var(--burgundy-light)}
+.btn.ghost:hover{background:var(--burgundy-soft)}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;
+  font-size:12.5px;font-weight:700;white-space:nowrap}
+.b-content{background:var(--burgundy-soft);color:var(--burgundy-deep)}
+.b-rest{background:#e7f0ea;color:var(--green)}
+.b-engagement{background:#e4eef0;color:var(--teal)}
+.b-weekly_summary{background:#f7efda;color:#9a7c2e}
+.b-skip{background:#eee;color:#999}
+.chip-belief{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+  color:#fff;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:600}
+
+/* SECTIONS */
+section.block{padding:42px 0 6px}
+.sec-title{font-size:27px;font-weight:900;color:var(--primary);margin-bottom:4px}
+.sec-sub{color:var(--muted);margin-bottom:22px;font-size:15px}
+
+/* TIMELINE GRID */
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:14px}
+.day{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;
+  cursor:pointer;transition:.2s;position:relative}
+.day:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--burgundy-light)}
+.day.is-today{border:2px solid var(--burgundy);box-shadow:var(--shadow)}
+.day.is-past{opacity:.66}
+.day .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.day .dname{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:17px}
+.day .ddate{font-size:12.5px;color:var(--muted)}
+.day .belief{font-size:12px;color:var(--burgundy);font-weight:600;margin-top:6px}
+.day .preview{font-size:13px;color:var(--muted);margin-top:8px;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.day .nowtag{position:absolute;top:-9px;inset-inline-start:14px;background:var(--burgundy);
+  color:#fff;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:999px}
+
+/* STRATEGY */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{font-size:18px;color:var(--burgundy-deep);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card ul{padding-inline-start:18px}
+.card li{margin-bottom:6px;font-size:14.5px}
+.avatar-card{background:linear-gradient(135deg,#fff,var(--burgundy-soft));
+  border:1px solid var(--burgundy-light)}
+.kv{font-size:14px;margin-bottom:5px}.kv b{color:var(--burgundy-deep)}
+.headline{background:var(--primary);color:#fff;border-radius:16px;padding:22px 24px;margin-top:16px}
+.headline .lbl{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.headline p{font-family:'Frank Ruhl Libre',serif;font-size:19px;line-height:1.6;margin-top:8px}
+.forbidden span{display:inline-block;background:#fbeaea;color:#b3504f;border:1px solid #f0cccc;
+  padding:4px 11px;border-radius:8px;font-size:13px;margin:3px;text-decoration:line-through}
+.lang span{display:inline-block;background:var(--burgundy-soft);color:var(--burgundy-deep);
+  padding:5px 12px;border-radius:8px;font-size:13px;margin:3px}
+
+/* BELIEF LADDER */
+.ladder{margin-top:6px}
+.belief-row{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.belief-head{display:flex;align-items:center;gap:13px;padding:15px 18px;cursor:pointer}
+.belief-num{width:34px;height:34px;flex:none;border-radius:50%;background:var(--burgundy);
+  color:#fff;display:grid;place-items:center;font-weight:800;font-family:'Frank Ruhl Libre'}
+.belief-title{font-weight:700;font-size:16px;flex:1}
+.belief-stat{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--burgundy-soft);color:var(--burgundy-deep)}
+.belief-body{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 18px}
+.belief-body.open{max-height:400px;padding:0 18px 18px}
+.belief-body .role{font-size:14px;color:var(--muted);margin:4px 0 10px}
+.belief-body .hook{background:var(--burgundy-soft);border-inline-start:3px solid var(--burgundy);
+  padding:10px 14px;border-radius:8px;font-size:14.5px;font-style:italic}
+.prog{height:7px;background:var(--line);border-radius:999px;margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--burgundy),var(--gold))}
+
+/* CONTRACT */
+.contract{background:linear-gradient(135deg,var(--burgundy-deep),var(--burgundy));
+  color:#fff;border-radius:20px;padding:28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.contract .info{flex:1;min-width:240px}
+.contract h3{color:#fff;font-size:22px}
+.contract p{opacity:.9;font-size:14.5px;margin-top:6px}
+.contract .price{font-family:'Frank Ruhl Libre';font-size:30px;font-weight:900;color:var(--gold);margin-top:10px}
+.btn-light{background:#fff;color:var(--burgundy-deep)}
+.btn-light:hover{background:var(--gold);color:#fff}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:pointer;
+  border:1px solid var(--line);transition:.2s}
+.gallery img:hover{transform:scale(1.03);box-shadow:var(--shadow)}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(26,26,26,.66);backdrop-filter:blur(4px);
+  display:none;z-index:90;padding:20px;overflow:auto}
+.modal.show{display:flex;align-items:flex-start;justify-content:center}
+.modal-box{background:#fff;border-radius:20px;max-width:640px;width:100%;margin:auto;
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.5);overflow:hidden}
+.modal-head{background:linear-gradient(135deg,var(--burgundy-deep),var(--burgundy));
+  color:#fff;padding:18px 22px;display:flex;align-items:center;gap:12px}
+.modal-head .x{margin-inline-start:auto;background:rgba(255,255,255,.2);border:none;color:#fff;
+  width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:18px}
+.modal-body{padding:18px 22px 24px;max-height:70vh;overflow:auto}
+.modal-body h4{color:var(--burgundy-deep);font-size:14px;margin:16px 0 4px}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;z-index:100;
+  align-items:center;justify-content:center;padding:24px}
+.lightbox.show{display:flex}
+.lightbox img{max-width:92%;max-height:92%;border-radius:12px}
+.lightbox .x{position:absolute;top:18px;inset-inline-start:18px;background:rgba(255,255,255,.15);
+  border:none;color:#fff;width:42px;height:42px;border-radius:50%;font-size:22px;cursor:pointer}
+
+/* TRANSPARENCY NOTE */
+.note{background:#fffaf0;border:1px solid #f0e2c0;border-radius:14px;padding:16px 18px;
+  font-size:14px;color:#7a6630;display:flex;gap:12px;margin-top:16px}
+.note b{color:#9a7c2e}
+
+/* FOOTER */
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:24px;text-align:center;
+  color:var(--muted);font-size:13.5px}
+footer a{font-weight:600}
+.toast{position:fixed;bottom:24px;inset-inline-start:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--primary);color:#fff;padding:12px 22px;border-radius:999px;font-size:14px;
+  opacity:0;transition:.3s;z-index:120;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:680px){.grid2{grid-template-columns:1fr}.nav-in .tab{display:none}
+  .nav-in .tab.key{display:inline-block}}
+</style>
+
+<style>
+#gate{position:fixed;inset:0;z-index:999;background:linear-gradient(135deg,#6e3149,#8C4460);
+ display:flex;align-items:center;justify-content:center;padding:24px;font-family:Heebo,sans-serif}
+#gate .box{background:#fff;border-radius:22px;padding:34px 30px;max-width:390px;width:100%;text-align:center;
+ box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+#gate h2{font-family:"Frank Ruhl Libre",serif;color:#6e3149;font-size:24px;margin-bottom:6px}
+#gate p{color:#8a7b81;font-size:14px;margin-bottom:18px}
+#gate input{width:100%;padding:13px 16px;border:1.5px solid #ecdfe4;border-radius:12px;font-size:16px;
+ text-align:center;font-family:Heebo;outline:none;margin-bottom:11px}
+#gate input:focus{border-color:#8C4460}
+#gate button{width:100%;background:#8C4460;color:#fff;border:none;padding:13px;border-radius:999px;
+ font-size:15px;font-weight:700;font-family:Heebo;cursor:pointer}
+#gate button:hover{background:#6e3149}
+#gate .err{color:#b3504f;font-size:13px;height:18px;margin-top:8px}
+body.locked{overflow:hidden;height:100vh}
+</style>
+</head>
+<body>
+
+<div id="gate">
+ <div class="box">
+  <div style="font-size:34px">🤎</div>
+  <h2>מרכז השליטה של טוהר</h2>
+  <p>התוכן פרטי. הזיני שם משתמש וסיסמה כדי להיכנס.</p>
+  <input id="gu" type="text" placeholder="שם משתמש" autocomplete="off" onkeydown="if(event.key==='Enter')gateTry()">
+  <input id="gp" type="password" placeholder="סיסמה" autocomplete="off" onkeydown="if(event.key==='Enter')gateTry()">
+  <button onclick="gateTry()">כניסה</button>
+  <div class="err" id="gerr"></div>
+ </div>
+</div>
+<script>
+const TCC_USERS=["טוהר","tohar"];
+const TCC_PHONES=["0547471300","547471300","972547471300"];
+if(sessionStorage.getItem("tcc_ok")==="1"){document.addEventListener("DOMContentLoaded",()=>{var g=document.getElementById("gate");if(g)g.remove();document.body.classList.remove("locked");});}
+else{document.addEventListener("DOMContentLoaded",()=>document.body.classList.add("locked"));}
+function gateTry(){
+ var u=document.getElementById("gu").value.trim().toLowerCase();
+ var p=document.getElementById("gp").value.replace(/\D/g,"");
+ if(TCC_USERS.includes(u) && TCC_PHONES.includes(p)){
+  sessionStorage.setItem("tcc_ok","1");document.getElementById("gate").remove();document.body.classList.remove("locked");
+ }else{document.getElementById("gerr").textContent="שם משתמש או סיסמה שגויים";}}
+</script>
+
+<nav>
+  <div class="nav-in">
+    <div class="brandmark"><span class="dot"></span> מרכז השליטה · טוהר אקנין</div>
+    <a class="tab key" href="#plan">תוכנית 14 יום</a>
+    <a class="tab" href="#strategy">אסטרטגיה</a>
+    <a class="tab" href="#beliefs">סולם האמונות</a>
+    <a class="tab key" href="#contract">חוזה</a>
+    <a class="tab" href="#gallery">תמונות</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">מרכז שליטה פרטי</div>
+    <h1>הבוקר של טוהר, במקום אחד.</h1>
+    <p class="sub">כל מה שבנינו עד עכשיו — תדריך התוכן היומי, תוכנית 14 הימים, האסטרטגיה השיווקית, החוזה הדיגיטלי וגלריית התמונות — מרוכז כאן. נכון לכל בוקר.</p>
+
+    <div class="today" id="todayCard">
+      <div class="today-head">
+        <span>🌅</span>
+        <span class="dt" id="todayDate">—</span>
+        <span class="badge" id="todayBadge" style="background:rgba(255,255,255,.18);color:#fff">—</span>
+        <span class="chip-belief" id="todayBelief" style="display:none"></span>
+      </div>
+      <div class="today-body">
+        <div class="brief-pre" id="todayBrief">טוען…</div>
+        <button class="btn" onclick="copyToday()">📋 העתק את התדריך</button>
+        <button class="btn ghost" onclick="scrollTo0('plan')">צפה בתוכנית המלאה ↓</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- PLAN -->
+  <section class="block" id="plan">
+    <h2 class="sec-title">תוכנית התוכן · 14 יום</h2>
+    <p class="sec-sub">27 במאי → 9 ביוני · לחצי על יום כדי לראות את התדריך המלא (בוקר + ערב). הימים מסומנים לפי סוג: תוכן · מנוחה · אינטראקציה · סיכום שבוע.</p>
+    <div class="days" id="daysGrid"></div>
+  </section>
+
+  <!-- STRATEGY -->
+  <section class="block" id="strategy">
+    <h2 class="sec-title">האסטרטגיה האטומית</h2>
+    <p class="sec-sub">מפת הפיצוח של העסק — מי הלקוחה, מה כואב לה באמת, ומה הזווית הייחודית של טוהר. <i>גרסה 1 — השערת שטח, מתאמתת מול לקוחות אמיתיים.</i></p>
+    <div class="grid2">
+      <div class="card avatar-card">
+        <h3>👤 הלקוחה האידיאלית — "נטע"</h3>
+        <div class="kv"><b>מי:</b> בת 38, נשואה + ילדים, בעלת עסק שירות (מטפלת / יועצת / מאמנת).</div>
+        <div class="kv"><b>שלב:</b> עסק קיים אך לא יציב — לקוחות מגיעים באקראי.</div>
+        <div class="kv"><b>היום שלה:</b> גוללת לשאוב השראה, פותחת קאנבה, מתייעצת עם AI, מעלה סרטון "לסמן וי", ומתאכזבת כשאין פניות.</div>
+        <div class="kv"><b>מודעות:</b> Problem-aware — יודעת על הבעיה, עיוורת לפתרון.</div>
+      </div>
+      <div class="card">
+        <h3>🎯 הזווית של טוהר (B2)</h3>
+        <p style="font-size:14.5px">טוהר היא <b>לא "מפיקת סרטונים"</b> — היא אסטרטגית של מכלול שלם שקוראת את החוזקות הטבעיות של הלקוחה ומתרגמת אותן לזהות שיווקית. הסרטונים הם הביטוי בשטח, לא המוצר.</p>
+        <ul style="margin-top:10px">
+          <li>ליווי "יד ביד" (Done With You) שמפרק תסמונת מתחזה</li>
+          <li>מזהה את ה-Superpower והופך אותו לציר העסק</li>
+          <li>הסרטון ככלי, לא כמטרה</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>😣 A1 — הכאב הגלוי</h3>
+        <ul>
+          <li>"אני מנסה הכל בשיווק ושום דבר לא זז."</li>
+          <li>"עומס מטורף מכל המידע שבחוץ."</li>
+          <li>"לא מצליחה ליישם את כל הקורסים שלמדתי."</li>
+          <li>"חסר כסף, חייבת לקוחות בצורה סדירה."</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:var(--burgundy-light)">
+        <h3>🔥 A2 — הכאב הסמוי (הזהב)</h3>
+        <ul>
+          <li><b>עיוורון שיווקי:</b> בטוחה שהמתחרות "מקצועיות יותר" — באמת הן מנצחות בשיווק.</li>
+          <li><b>פחד סמוי:</b> להצהיר בקול שיש לה מה להביא (תסמונת מתחזה).</li>
+          <li><b>קנאה:</b> רואה קולגות פחות מקצועיות "עפות" ברשת.</li>
+          <li><b>תקווה:</b> להפסיק להסתתר ולחוות עוצמה עסקית.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="headline">
+      <span class="lbl">שורת מסר ראשית (V1)</span>
+      <p>"תפסיקי לקחת עוד קורס מקצועי בגלל תסמונת המתחזה. בואי לליווי שיווקי שיחלץ את החוזקות הטבעיות שלך ויתרגם אותן תכלס — לזהות שיווקית וסרטונים שמביאים לקוחות סדירים, יד ביד."</p>
+    </div>
+
+    <div class="grid2" style="margin-top:16px">
+      <div class="card">
+        <h3>🗣️ שפת הלקוחה</h3>
+        <div class="lang">
+          <span>"עשיתי הכל, למה כלום לא קורה?"</span>
+          <span>"עומס מטורף, כולם אומרים משהו אחר"</span>
+          <span>"צריכה עוד השתלמות שיסמכו עליי"</span>
+          <span>"היא הרבה יותר מקצועית, אין לי סיכוי"</span>
+          <span>"המסע הזה כל כך כבד, מייאש"</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>🚫 מילים אסורות</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:8px">יוצרות ניכור או מזינות את האשליה — לא להשתמש בתוכן:</p>
+        <div class="forbidden">
+          <span>אווטאר</span><span>פסיכוגרפיה</span><span>ויראליות</span>
+          <span>לפצח את האלגוריתם</span><span>סרט דוקומנטרי מהחיים שלך</span><span>חבילת סרטונים</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BELIEFS -->
+  <section class="block" id="beliefs">
+    <h2 class="sec-title">סולם 7 האמונות (BEI)</h2>
+    <p class="sec-sub">המסע מ"אני צריכה עוד קורס" אל "אני קונה ליווי אצל טוהר". כל פיסת תוכן = אמונה אחת. רוב הקהל היום באמונה 1–2. לחצי כדי לפתוח.</p>
+    <div class="ladder" id="ladder"></div>
+  </section>
+
+  <!-- CONTRACT -->
+  <section class="block" id="contract">
+    <h2 class="sec-title">החוזה הדיגיטלי</h2>
+    <p class="sec-sub">הסכם השירות החי — הלקוחה ממלאת פרטים, חותמת חתימה דיגיטלית ומקבלת העתק. עותק נשלח אוטומטית גם לטוהר.</p>
+    <div class="contract">
+      <div class="info">
+        <h3>📝 הסכם הפקת סרטונים שיווקיים</h3>
+        <p>ייעוץ אסטרטגי + 10 סרטונים שיווקיים · עד 4 סבבי תיקונים · מסירה תוך 14 ימי עסקים.</p>
+        <div class="price">4,200 ₪ <span style="font-size:15px;font-weight:400;opacity:.8;font-family:Heebo">· 500 ₪ מקדמה + 3,700 ₪ יתרה</span></div>
+      </div>
+      <a class="btn btn-light" href="https://hilell-aknine.github.io/tohar-digital-contract/" target="_blank" rel="noopener">פתחי את החוזה ↗</a>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="block" id="gallery">
+    <h2 class="sec-title">גלריית תמונות ה-AI</h2>
+    <p class="sec-sub">ספריית התמונות המותאמת אישית. לחצי להגדלה.</p>
+    <div class="gallery" id="galleryGrid"></div>
+  </section>
+
+  <footer>
+    <p>מרכז שליטה פרטי לעסק של טוהר אקנין · עודכן מאי 2026</p>
+    <p style="margin-top:8px">נבנה ופותח על ידי <b>הלל אקנין</b> · <a href="https://wa.me/972549116092" target="_blank" rel="noopener">צור קשר</a></p>
+  </footer>
+</main>
+
+<!-- DAY MODAL -->
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span id="mIcon">📅</span>
+      <strong id="mTitle" style="font-family:'Frank Ruhl Libre'"></strong>
+      <span class="badge" id="mBadge" style="background:rgba(255,255,255,.2);color:#fff"></span>
+      <button class="x" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <h4>☀️ תדריך הבוקר</h4>
+      <div class="brief-pre" id="mMorning"></div>
+      <div id="mEveningWrap">
+        <h4>🌙 תזכורת הערב</h4>
+        <div class="brief-pre" id="mEvening"></div>
+      </div>
+      <button class="btn" style="margin-top:14px" onclick="copyModal()">📋 העתק תדריך בוקר</button>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
+  <button class="x">×</button><img id="lbImg" src="" alt="">
+</div>
+
+<div class="toast" id="toast">הועתק ✓</div>
+
+<script>
+const BRIEFS = {
+  "2026-05-27": {
+    "day_type": "content",
+    "day_name": "ראשון",
+    "belief_number": 1,
+    "morning_brief": "🌅 בוקר טוב טוהר\n\n📅 ראשון, 27 במאי\n\n═══════════════\nהמסר היום:\n═══════════════\n\nיש המון נשים שמתנהלות כל יום עם תחושה שהן \"לא מספיק\". מנסות, פותחות קאנבה בערב, נרשמות לקורסים, מתייעצות עם ChatGPT, ומרגישות שכל זה רק מעמיק את החוסר. הן מספרות לעצמן שהן עצלניות או שהן לא בנויות לעסק. ואני רוצה שהיום הן ישמעו ממך משהו אחד פשוט: זה לא הן. הן עושות המון. רק כל המאמץ הזה הולך לכיוון לא נכון. היום זה לא יום של ללמד או למכור. היום זה יום של לחבק, להגיד \"אני רואה אותך\", ולהזכיר להן שהן לא הבעיה.\n\n═══════════════\nהמשפט שצריך לצאת:\n═══════════════\n\n\"את לא עצלנית. את לא לא מספיק. את פשוט פותרת את הבעיה הלא נכונה.\"\n\n═══════════════\nאיך להעביר את זה (בחרי לפי האנרגיה היום):\n═══════════════\n\n▸ סטוריז 3-4 ברצף, סלפי בלי הפקה — אינטימי, חמים, יוצא מהבטן. **המומלץ.**\n▸ ריל קצר 20-30 שניות — אם בא לך לדבר ישר למצלמה במשפט אחד עוצמתי\n▸ פוסט עם תמונה שלך — אם את לא בעניין של וידאו היום\n\n═══════════════\nCTA רך:\n═══════════════\n\n\"אם זה נוגע — שלחי לי לב 🤎 בתגובה. לא צריך כלום מעבר.\"\n\n═══════════════\nבערב — תעני לי:\n═══════════════\n\n📊  באיזה פורמט פרסמת\n👁  כמה ראו\n💬  כמה הגיבו במילים\n🔖  שמירות (אם רלוונטי)\n📨  כמה DMs\n➕  עוקבים חדשים\n\n🤎",
+    "evening_reminder": "🌙 ערב טוב טוהרי\n\nאיך הלך? תני לי בהודעה אחת:\n\n📊  פורמט שפרסמת\n👁  צפיות\n💬  תגובות במילים\n🔖  שמירות (אם רלוונטי)\n📨  DMs\n➕  עוקבים חדשים\n⭐  איך הרגשת (1-5)\n\n🤎"
+  },
+  "2026-05-28": {
+    "day_type": "rest",
+    "day_name": "שני",
+    "belief_number": null,
+    "morning_brief": "🌅 בוקר טוב טוהר\n\n📅 שני, 28 במאי | יום מנוחה\n\nהיום אין פרסום חדש.\n\nהמשימה: היכנסי לפוסט/סטוריז מאתמול ותעני אישית לכל מי שהגיב/שלח לב. קצר, חמים, אישי.\n\nובעיקר — מנוחה. נחזור מחר.\n\n🤎",
+    "evening_reminder": ""
+  },
+  "2026-05-29": {
+    "day_type": "content",
+    "day_name": "שלישי",
+    "belief_number": 2,
+    "morning_brief": "🌅 בוקר טוב טוהר\n\n📅 שלישי, 29 במאי\n\n═══════════════\nהמסר היום:\n═══════════════\n\nבעלת עסק שמרגישה תקועה אומרת לעצמה כל פעם מחדש: \"אם רק אעבור עוד קורס מקצועי אחד, אז סוף סוף הלקוחות יבואו\". והיא נרשמת. ולומדת. ומתעדכנת. ובינתיים — כלום לא קורה. הקנאה במתחרות גוברת, החשבון מתרוקן, והעומס רק גדל. היום את אומרת לה משהו לא נעים אבל משחרר: המתחרה שאת מקנאה בה לא יודעת ממך יותר. היא לא יותר מקצועית. היא פשוט הבינה שהבעיה היא לא בידע — הבעיה היא איך לתרגם את הידע הקיים לשפה שמדברת ללקוחות. זה לא עוד תעודה. זה משהו אחר לגמרי.\n\n═══════════════\nהמשפט שצריך לצאת:\n═══════════════\n\n\"המתחרה שלך לא יודעת ממך יותר. היא פשוט יודעת משהו אחד אחר.\"\n\n═══════════════\nאיך להעביר את זה (בחרי לפי האנרגיה היום):\n═══════════════\n\n▸ ריל סלפי 30-45 שניות, מדברת ישר למצלמה — לreach מעבר לעוקבות, אנשים זרים צריכים להיתקל בזה. **המומלץ.**\n▸ סטוריז עם טקסט גדול — אם את לא בעניין של מצלמה היום\n▸ פוסט ארוך עם תמונה — אם בא לך לפתוח דיון ארוך בתגובות\n\n═══════════════\nCTA רך:\n═══════════════\n\n\"שלחי לי בוואטסאפ 'אסטרטגיה' ואני אסביר לך בדיוק על מה אני מדברת.\"\n\n═══════════════\nבערב — תעני לי:\n═══════════════\n\n📊  באיזה פורמט פרסמת\n👁  כמה ראו\n💬  כמה הגיבו במילים\n🔖  שמירות (אם רלוונטי)\n📨  כמה DMs (במיוחד \"אסטרטגיה\")\n➕  עוקבים חדשים\n\n🤎",
+    "evening_reminder": "🌙 ערב טוב טוהרי\n\nאיך הלך? תני לי בהודעה אחת:\n\n📊  פורמט שפרסמת\n👁  צפיות\n💬  תגובות במילים\n🔖  שמירות (אם רלוונטי)\n📨  DMs (במיוחד \"אסטרטגיה\")\n➕  עוקבים חדשים\n⭐  איך הרגשת (1-5)\n\n🤎"
+  },
+  "2026-05-30": {
+    "day_type": "engagement",
+    "day_name": "רביעי",
+    "belief_number": null,
+    "morning_brief": "🌅 בוקר טוב טוהר\n\n📅 רביעי, 30 במאי | יום אינטראקציה\n\nהיום לא מפרסמים — היום מגיבים.\n\nהמשימה: 5 תגובות בפוסטים של חשבונות בנישה שלך (נשים בעולם NLP/אימון/טיפול).\n\n3 חשבונות מומלצים להתחלה:\n1. @ram.alus\n2. @nuritaflalo_master_nlp\n3. @lironimm\n\nעוד 2 — קולגות בנישה שלך, את בוחרת.\n\nאיך מגיבים נכון:\n▸ לא \"וואו 🔥\". כן 1-2 שורות שמוסיפות ערך מהזווית שלך.\n▸ דוגמה: \"זה כל כך נכון. אני רואה את זה אצל [סוג לקוחות שלך] — [תובנה קצרה]. תודה ששמת את זה במילים.\"\n\n15-20 דקות סך הכל.\n\nבערב — תעני לי:\n✅  כמה תגובות הספקת\n💬  אם מישהי הגיבה לך חזרה\n\n🤎",
+    "evening_reminder": ""
+  },
+  "2026-05-31": {
+    "day_type": "content",
+    "day_name": "חמישי",
+    "belief_number": 2,
+    "morning_brief": "🌅 בוקר טוב טוהר\n\n📅 חמישי, 31 במאי\n\n═══════════════\nהמסר היום:\n═══════════════\n\nביום שלישי דיברת על הקורסים מהזווית הרגשית. היום אותה אמונה אבל בחישוב קר. בעלת עסק ממוצעת בתחום השירות משקיעה בקורסים בין 4,800 ל-12,000 שח בשנה. וכל פעם היא משכנעת את עצמה שזה השקעה במקצועיות. אבל אם תשאלי אותה ביושר — כמה לקוחות חדשים הקורסים האלה הביאו לה? התשובה היא בדרך כלל כמעט אפס. את לא באה לשפוט אותה. את באה להחזיק מולה מראה. ולהזכיר לה שרבע מהכסף הזה, אם היה מושקע במשהו שילמד אותה איך לתרגם את הידע הקיים — היה משנה לה את העסק.\n\n═══════════════\nהמשפט שצריך לצאת:\n═══════════════\n\n\"חישבתי לך את הכסף. את עוד תופתעי מהמספר.\"\n\n═══════════════\nאיך להעביר את זה (בחרי לפי האנרגיה היום):\n═══════════════\n\n▸ קרוסלה 6-8 שקופיות בקאנבה — קל לשמור, קל לתייג חברה, אנשים חוזרים אליה. **המומלץ.**\n▸ ריל עם מספרים על המסך — אם בא לך לעשות את זה דרמטי יותר\n▸ פוסט טקסט ארוך עם המספרים מודגשים — אם את רוצה דיון ארוך בתגובות\n\n═══════════════\nCTA רך:\n═══════════════\n\n\"שמרי את הקרוסלה ותסמני (tag) חברה אחת שזה דיבר אליה.\"\n\n═══════════════\nבערב — תעני לי:\n═══════════════\n\n📊  באיזה פורמט פרסמת\n👁  כמה ראו\n💬  כמה הגיבו במילים\n🔖  שמירות (זה המספר הכי חשוב היום)\n📨  כמה DMs\n➕  עוקבים חדשים\n\n🤎",
+    "evening_reminder": "🌙 ערב טוב טוהרי\n\nאיך הלך? תני לי בהודעה אחת:\n\n📊  פורמט שפרסמת\n👁  צפיות\n💬  תגובות במילים\n🔖  שמירות (הכי חשוב היום)\n📨  DMs\n➕  עוקבים חדשים\n⭐  איך הרגשת (1-5)\n\n🤎"
+  },
+  "2026-06-01": {
+    "day_type": "weekly_summary",
+    "day_name": "שישי",
+    "belief_number": null,
+    "morning_brief": "🌅 בוקר טוב טוהר\n\n📅 שישי, 1 ביוני | סיכום שבוע 1\n\nלפני שבת — בואי נסכם.\n\nתעני לי על 3 שאלות:\n\n1. איזה פוסט מהשבוע הביא הכי הרבה DMs?\n2. איך הרגשת מבחינת קצב? יותר מדי / בדיוק / יותר מדי קל?\n3. צילום מסך של ה-Insights של אינסטגרם (מאז ראשון).\n\nזה הסיכום. אני אקרא ואחזור אלייך עם תובנות לשבוע הבא.\n\n🤎",
+    "evening_reminder": ""
+  },
+  "2026-06-02": {
+    "day_type": "skip",
+    "day_name": "שבת",
+    "belief_number": null,
+    "morning_brief": "",
+    "evening_reminder": ""
+  },
+  "2026-06-03": {
+    "day_type": "content",
+    "day_name": "ראשון",
+    "belief_number": 3,
+    "morning_brief": "🌅 בוקר טוב טוהר\n\n📅 ראשון, 3 ביוני\n\n═══════════════\nהמסר היום:\n═══════════════\n\nבעלת עסק שמרגישה תקועה גוללת באינסטגרם, רואה את המתחרות שלה ואומרת לעצמה: \"הן פשוט יותר מקצועיות ממני. אין לי סיכוי\". זאת תסמונת המתחזה המלאה. ואת היום עושה משהו פשוט אבל חזק — את בודקת באמת. את נכנסת לפרופילים, מסתכלת על ההכשרה, על הוותק, על הניסיון. ומגלה משהו מטריד — חלק מהן פחות מנוסות ממנה. חלק עם פחות הכשרה. אז מה ההבדל? ההבדל הוא לא במקצועיות. ההבדל הוא איפה הן עומדות בשוק. הן מובדלות. וזה משהו שאפשר ללמוד.\n\n═══════════════\nהמשפט שצריך לצאת:\n═══════════════\n\n\"בדקתי שלוש מהמתחרות שלך. תופתעי ממה שגיליתי.\"\n\n═══════════════\nאיך להעביר את זה (בחרי לפי האנרגיה היום):\n═══════════════\n\n▸ ריל סלפי 30-45 שניות בטון של \"סוד בינינו\" — ההוק הזה עוצר גלילה, מתאים לreach. **המומלץ.**\n▸ פוסט טקסט עם הוק חזק בשורה ראשונה — אם בא לך דיון ארוך בתגובות\n▸ סטוריז סדרה — אם בא לך לשמור את זה לקהל הקרוב\n\n═══════════════\nCTA רך:\n═══════════════\n\n\"שלחי לי 'מסקרן' בוואטסאפ ואני אסביר לך בדיוק מה אני אומרת.\"\n\n═══════════════\nבערב — תעני לי:\n═══════════════\n\n📊  באיזה פורמט פרסמת\n👁  כמה ראו\n💬  כמה הגיבו במילים\n🔖  שמירות (אם רלוונטי)\n📨  כמה DMs (במיוחד \"מסקרן\")\n➕  עוקבים חדשים\n\n🤎",
+    "evening_reminder": "🌙 ערב טוב טוהרי\n\nאיך הלך? תני לי בהודעה אחת:\n\n📊  פורמט שפרסמת\n👁  צפיות\n💬  תגובות במילים\n🔖  שמירות (אם רלוונטי)\n📨  DMs (במיוחד \"מסקרן\")\n➕  עוקבים חדשים\n⭐  איך הרגשת (1-5)\n\n🤎"
+  },
+  "2026-06-04": {
+    "day_type": "rest",
+    "day_name": "שני",
+    "belief_number": null,
+    "morning_brief": "🌅 בוקר טוב טוהר\n\n📅 שני, 4 ביוני | יום מנוחה\n\nהיום אין פרסום חדש.\n\nהמשימה: היכנסי לפוסט/סטוריז מאתמול ותעני אישית לכל מי שהגיב/שלח לב. קצר, חמים, אישי.\n\nובעיקר — מנוחה. נחזור מחר.\n\n🤎",
+    "evening_reminder": ""
+  },
+  "2026-06-05": {
+    "day_type": "content",
+    "day_name": "שלישי",
+    "belief_number": 4,
+    "morning_brief": "🌅 בוקר טוב טוהר\n\n📅 שלישי, 5 ביוני\n\n═══════════════\nהמסר היום:\n═══════════════\n\nעד עכשיו פירקת לבעלת העסק שמרגישה תקועה את הבעיה. היום היא שומעת ממך משהו אחר לגמרי — היא שומעת שיש לה כבר משהו. החוזקה הטבעית שלה — הדבר שהיא עושה כל כך טבעי שהיא לא חושבת עליו כעל יתרון — זה בדיוק הנכס השיווקי שלה. היא חונכה לחשוב על חוזקות כעל משהו שצריך להוכיח עם תעודה. אבל מה שעושה אותה ייחודית הוא לא הקורסים שעברה — הוא מי שהיא. את לא צריכה להתגבר על עצמה. את צריכה להגביר את עצמך.\n\n═══════════════\nהמשפט שצריך לצאת:\n═══════════════\n\n\"החוזקה שלך היא לא מה שלמדת. היא מי שאת.\"\n\n═══════════════\nאיך להעביר את זה (בחרי לפי האנרגיה היום):\n═══════════════\n\n▸ סדרת סטוריז 5-7 ברצף, עם סטיקר תשובות בסוף — אינטימי, אישי, פותח שיחות 1-on-1. **המומלץ.**\n▸ ריל סלפי רגוע — אם בא לך לדבר אחד-על-אחד למצלמה\n▸ פוסט אישי ארוך עם תמונה שלך — אם בא לך לפתוח את הלב בכתב\n\n═══════════════\nCTA רך:\n═══════════════\n\n\"תני לי דוגמה אחת — חוזק שאחרים רואים בך שאת לא רואה בעצמך.\"\n\n═══════════════\nבערב — תעני לי:\n═══════════════\n\n📊  באיזה פורמט פרסמת\n👁  כמה ראו\n💬  כמה הגיבו במילים\n🔖  שמירות (אם רלוונטי)\n📨  כמה DMs (במיוחד \"דוגמה\")\n➕  עוקבים חדשים\n\n🤎",
+    "evening_reminder": "🌙 ערב טוב טוהרי\n\nאיך הלך? תני לי בהודעה אחת:\n\n📊  פורמט שפרסמת\n👁  צפיות\n💬  תגובות במילים\n🔖  שמירות (אם רלוונטי)\n📨  DMs (במיוחד \"דוגמה\")\n➕  עוקבים חדשים\n⭐  איך הרגשת (1-5)\n\n🤎"
+  },
+  "2026-06-06": {
+    "day_type": "engagement",
+    "day_name": "רביעי",
+    "belief_number": null,
+    "morning_brief": "🌅 בוקר טוב טוהר\n\n📅 רביעי, 6 ביוני | יום אינטראקציה\n\nהיום לא מפרסמים — היום מגיבים.\n\nהמשימה: 5 תגובות בפוסטים של חשבונות בנישה שלך (נשים בעולם NLP/אימון/טיפול).\n\n3 חשבונות מומלצים להתחלה:\n1. @ram.alus\n2. @nuritaflalo_master_nlp\n3. @lironimm\n\nעוד 2 — קולגות בנישה שלך, את בוחרת.\n\nאיך מגיבים נכון:\n▸ לא \"וואו 🔥\". כן 1-2 שורות שמוסיפות ערך מהזווית שלך.\n▸ דוגמה: \"זה כל כך נכון. אני רואה את זה אצל [סוג לקוחות שלך] — [תובנה קצרה]. תודה ששמת את זה במילים.\"\n\n15-20 דקות סך הכל.\n\nבערב — תעני לי:\n✅  כמה תגובות הספקת\n💬  אם מישהי הגיבה לך חזרה\n\n🤎",
+    "evening_reminder": ""
+  },
+  "2026-06-07": {
+    "day_type": "content",
+    "day_name": "חמישי",
+    "belief_number": 5,
+    "morning_brief": "🌅 בוקר טוב טוהר\n\n📅 חמישי, 7 ביוני\n\n═══════════════\nהמסר היום:\n═══════════════\n\nבעלת עסק שמרגישה תקועה מעלה תוכן בלי הפסקה. עוד פוסט, עוד סטורי, עוד ריל. אומרת לעצמה \"בסוף משהו ייתפס\". והיא רואה שלפעמים זה מתפוצץ ולפעמים זה שקט מוחלט, ואין לה מושג למה. הבעיה היא לא הכמות. הבעיה היא שאין לכל התוכן הזה ציר. ציר זה משפט אחד שמסכם מה את עושה ולמי, וכל תוכן יוצא ממנו. בלי ציר את לא בונה זהות שיווקית — את רק יוצרת רעש. וזה מה שמייאש אותה כבר שנה. היום את נותנת לתחושה הסמויה הזאת שם.\n\n═══════════════\nהמשפט שצריך לצאת:\n═══════════════\n\n\"את לא חסרה תוכן. את חסרה ציר.\"\n\n═══════════════\nאיך להעביר את זה (בחרי לפי האנרגיה היום):\n═══════════════\n\n▸ ריל סלפי 45-60 שניות, טון אסטרטגי-מומחית — זה הריל שמרמז על הליווי שלך, צריך מבנה. **המומלץ.**\n▸ קרוסלה אסטרטגית — אם בא לך שיהיה משהו שאנשים שומרים ונחזרים אליו\n▸ פוסט מנשר עם הוק חד — אם בא לך לפתוח דיון על אסטרטגיה בתגובות\n\n═══════════════\nCTA רך:\n═══════════════\n\n\"שלחי לי 'ציר' בוואטסאפ ואני אסביר לך מה קרה לך עד היום — ולמה זה לא היה באשמתך.\"\n\n═══════════════\nבערב — תעני לי:\n═══════════════\n\n📊  באיזה פורמט פרסמת\n👁  כמה ראו\n💬  כמה הגיבו במילים\n🔖  שמירות (אם רלוונטי)\n📨  כמה DMs (במיוחד \"ציר\")\n➕  עוקבים חדשים\n\n🤎",
+    "evening_reminder": "🌙 ערב טוב טוהרי\n\nאיך הלך? תני לי בהודעה אחת:\n\n📊  פורמט שפרסמת\n👁  צפיות\n💬  תגובות במילים\n🔖  שמירות (אם רלוונטי)\n📨  DMs (במיוחד \"ציר\")\n➕  עוקבים חדשים\n⭐  איך הרגשת (1-5)\n\n🤎"
+  },
+  "2026-06-08": {
+    "day_type": "weekly_summary",
+    "day_name": "שישי",
+    "belief_number": null,
+    "morning_brief": "🌅 בוקר טוב טוהר\n\n📅 שישי, 8 ביוני | סיכום שבוע 2\n\nלפני שבת — בואי נסכם.\n\nתעני לי על 3 שאלות:\n\n1. איזה פוסט מהשבוע הביא הכי הרבה DMs?\n2. איך הרגשת מבחינת קצב? יותר מדי / בדיוק / יותר מדי קל?\n3. צילום מסך של ה-Insights של אינסטגרם (מאז ראשון).\n\nזה הסיכום. אני אקרא ואחזור אלייך עם תובנות לשבוע הבא.\n\n🤎",
+    "evening_reminder": ""
+  },
+  "2026-06-09": {
+    "day_type": "skip",
+    "day_name": "שבת",
+    "belief_number": null,
+    "morning_brief": "",
+    "evening_reminder": ""
+  }
+};
+
+const BELIEFS = [
+ {n:1,t:"זה לא בראש שלך",stat:"70% כבר מאמינה",pct:70,role:"שיקוף וחיבוק — 'אני רואה אותך'. לא מלמד כלום חדש.",hook:"את לא עצלנית. את לא 'לא מספיק'. את פשוט מנסה לפתור את הבעיה הלא נכונה."},
+ {n:2,t:"השיווק לא בקורס המקצועי הבא",stat:"0–20% · הקרב הגדול",pct:15,role:"רה-פריימינג של הבעיה. הקרב הכי קשה — אם זה לא מתקבע, הכל נופל.",hook:"המתחרות שלך לא עברו עוד קורס ממך. הן פשוט הבינו משהו אחד אחר."},
+ {n:3,t:"הן לא טובות יותר — הן מובדלות",stat:"10–15%",pct:13,role:"פירוק האשליה ההשוואתית. שחרור מתסמונת המתחזה.",hook:"בדקתי שלוש מהמתחרות שלך. תכף תגלי משהו מטריד."},
+ {n:4,t:"מה שכבר יש לך — זה הזהב",stat:"5%",pct:5,role:"פתיחה לרעיון שיש לה כבר משהו. כאן B2 של טוהר מתחיל להציץ.",hook:"את ניסית לחקות. הגיע הזמן להעתיק רק מעצמך — החוזקות שלך כבר שם."},
+ {n:5,t:"לא חסר תוכן. חסר ציר.",stat:"20%",pct:20,role:"מתן שם לתחושה הסמויה. הכנסת המילים 'אסטרטגיה' / 'ציר' למילון שלה.",hook:"את לא חסרה תוכן. את חסרה ציר — משהו אחד שאגיד לך עכשיו."},
+ {n:6,t:"נוסחה לא מחליפה מראה",stat:"5%",pct:5,role:"הצדקת הצורך בליווי אנושי — ספציפית של טוהר. מ'יש בעיה' ל'יש פתרון, וזה אני'.",hook:"כל מה ש-AI יודע לתת לך זה מה שכבר כתוב באינטרנט. הבעיה שלך לא נמצאת שם."},
+ {n:7,t:"ההחזר בליווי, לא בקורס",stat:"0% · רק בסוף",pct:2,role:"הצדקת מחיר → CTA. רק כאן מציגים את ההצעה הספציפית.",hook:"חישבתי לך: הקורס הבא לא יביא אפילו לקוחה אחת. תני לי 5 דקות להראות לך למה."}
+];
+
+const IMAGES = ["images/img-01.png","images/img-02.png","images/img-03.png","images/img-04.png","images/img-05.png","images/img-06.png","images/img-07.png","images/img-08.png","images/img-09.png","images/img-10.png","images/img-11.png"];
+
+const TYPE_LABEL={content:"יום תוכן",rest:"יום מנוחה",engagement:"יום אינטראקציה",weekly_summary:"סיכום שבוע",skip:"שבת"};
+const MONTHS=["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+
+function fmtDate(iso){const[y,m,d]=iso.split("-").map(Number);return d+" ב"+MONTHS[m-1];}
+function todayISO(){
+  // Asia/Jerusalem
+  const f=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'});
+  return f.format(new Date());
+}
+
+// ---- TODAY CARD ----
+function renderToday(){
+  const iso=todayISO();
+  const e=BRIEFS[iso];
+  document.getElementById('todayDate').textContent= (e?e.day_name+", ":"")+fmtDate(iso);
+  const badge=document.getElementById('todayBadge');
+  if(e){
+    badge.textContent=TYPE_LABEL[e.day_type]||e.day_type;
+    const bl=document.getElementById('todayBelief');
+    if(e.belief_number){bl.style.display='';bl.textContent='אמונה #'+e.belief_number;}
+    document.getElementById('todayBrief').textContent=e.morning_brief||"היום אין תדריך פרסום.";
+  }else{
+    badge.textContent="מחוץ לתוכנית";
+    document.getElementById('todayBrief').textContent="התאריך של היום מחוץ לחלון תוכנית 14 הימים (27.5–9.6). גללי למטה לתוכנית המלאה.";
+  }
+}
+function copyToday(){
+  const iso=todayISO();const e=BRIEFS[iso];
+  navigator.clipboard.writeText(e?e.morning_brief:"").then(()=>toast());
+}
+
+// ---- DAYS GRID ----
+function renderDays(){
+  const g=document.getElementById('daysGrid');const iso=todayISO();
+  Object.keys(BRIEFS).sort().forEach(k=>{
+    const e=BRIEFS[k];const isToday=k===iso;const isPast=k<iso;
+    const div=document.createElement('div');
+    div.className='day '+(e.day_type==='skip'?'is-skip ':'')+(isToday?'is-today ':'')+(isPast&&!isToday?'is-past':'');
+    if(e.day_type!=='skip')div.onclick=()=>openDay(k);
+    div.innerHTML=`
+      ${isToday?'<span class="nowtag">היום</span>':''}
+      <div class="top">
+        <span class="dname">${e.day_name}</span>
+        <span class="badge b-${e.day_type}">${TYPE_LABEL[e.day_type]}</span>
+      </div>
+      <div class="ddate">${fmtDate(k)}</div>
+      ${e.belief_number?`<div class="belief">🎯 אמונה #${e.belief_number}</div>`:''}
+      <div class="preview">${e.day_type==='skip'?'—':(e.morning_brief.replace(/[═\n🌅📅]/g,' ').replace(/\s+/g,' ').trim().slice(0,90)+'…')}</div>`;
+    g.appendChild(div);
+  });
+}
+
+// ---- MODAL ----
+let modalText="";
+function openDay(k){
+  const e=BRIEFS[k];
+  document.getElementById('mTitle').textContent=e.day_name+", "+fmtDate(k);
+  const mb=document.getElementById('mBadge');mb.textContent=TYPE_LABEL[e.day_type];
+  document.getElementById('mMorning').textContent=e.morning_brief||"—";
+  modalText=e.morning_brief||"";
+  const ev=document.getElementById('mEveningWrap');
+  if(e.evening_reminder){ev.style.display='';document.getElementById('mEvening').textContent=e.evening_reminder;}
+  else ev.style.display='none';
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+function copyModal(){navigator.clipboard.writeText(modalText).then(()=>toast());}
+
+// ---- BELIEFS ----
+function renderBeliefs(){
+  const l=document.getElementById('ladder');
+  BELIEFS.forEach(b=>{
+    const row=document.createElement('div');row.className='belief-row';
+    row.innerHTML=`
+      <div class="belief-head" onclick="this.nextElementSibling.classList.toggle('open')">
+        <div class="belief-num">${b.n}</div>
+        <div class="belief-title">${b.t}</div>
+        <div class="belief-stat">${b.stat}</div>
+      </div>
+      <div class="belief-body">
+        <div class="role">${b.role}</div>
+        <div class="hook">"${b.hook}"</div>
+        <div class="prog"><i style="width:${b.pct}%"></i></div>
+      </div>`;
+    l.appendChild(row);
+  });
+}
+
+// ---- GALLERY ----
+function renderGallery(){
+  const g=document.getElementById('galleryGrid');
+  IMAGES.forEach(name=>{
+    const src=name;
+    const img=document.createElement('img');
+    img.src=src;img.alt="תמונת AI";img.loading="lazy";
+    img.onclick=()=>{document.getElementById('lbImg').src=src;document.getElementById('lightbox').classList.add('show');};
+    img.onerror=()=>img.style.display='none';
+    g.appendChild(img);
+  });
+}
+
+function scrollTo0(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+let tT;function toast(){const t=document.getElementById('toast');t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),1600);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();document.getElementById('lightbox').classList.remove('show');}});
+
+renderToday();renderDays();renderBeliefs();renderGallery();
+</script>
+</body>
+</html>
